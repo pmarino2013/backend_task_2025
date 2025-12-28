@@ -25,9 +25,34 @@ const createTask = async (req, res) => {
   }
 };
 
+const updateTask = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { title, description, completed } = req.body;
+
+    const taskUpdate = await Task.findByIdAndUpdate(
+      id,
+      { title, description, completed },
+      { new: true }
+    );
+
+    res.status(200).json({
+      message: "Tarea actualizada",
+      taskUpdate,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Error al crear la tarea",
+    });
+  }
+};
+
 const deleteTask = async (req, res) => {
   try {
-    await Task.findByIdAndDelete(req.params.id);
+    const { id } = req.params;
+
+    await Task.findByIdAndRemove(id);
+    // await Task.findByIdAndDelete(req.params.id);
     res.status(200).json({
       message: "Tarea eliminada correctamente",
     });
@@ -38,4 +63,4 @@ const deleteTask = async (req, res) => {
   }
 };
 
-export { getTask, createTask, deleteTask };
+export { getTask, createTask, deleteTask, updateTask };
